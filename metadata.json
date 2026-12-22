@@ -1,0 +1,10 @@
+{
+  "name": "Kelas 11 Digital - Portal Belajar Interaktif",
+  "description": "Ruang belajar digital interaktif untuk guru dan siswa Kelas 11 SMA.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

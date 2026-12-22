@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0f172a">
+<title>Kelas 5 Digital - Portal Belajar Interaktif</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --text: #172033;
+  --muted: #667085;
+  --primary: #4f46e5;
+  --primary2: #7c3aed;
+  --border: #e5e7eb;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(124, 58, 237, 0.35), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(37, 99, 235, 0.30), transparent 30%),
+    #0f172a;
+}
+
+.login-card {
+  width: min(440px, 100%);
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+}
+
+.logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  margin-bottom: 18px;
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+}
+
+.login-card h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.login-card p {
+  color: #475569;
+  margin: 6px 0 22px;
+  font-size: 14px;
+}
+
+.role-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 5px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.role-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 11px;
+  border-radius: 10px;
+  color: #64748b;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+.role-tabs button.active {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 7px;
+  color: #1e293b;
+}
+
+.field input, .field textarea, .field select {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 12px 14px;
+  outline: none;
+  background: #ffffff;
+  color: #172033;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input:focus, .field textarea:focus, .field select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+
+.primary-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 13px;
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: #fff;
+  font-weight: 800;
+  transition: transform 0.15s, opacity 0.2s;
+}
+
+.primary-btn:hover {
+  opacity: 0.95;
+}
+
+.primary-btn:active {
+  transform: scale(0.99);
+}
+
+.login-msg {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--danger);
+  min-height: 18px;
+  font-weight: 600;
+}
+
+.demo {
+  font-size: 12px;
+  color: #475569;
+  margin-top: 16px;
+  line-height: 1.6;
+  background: #f8fafc;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.app {
+  display: none;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 265px;
+  background: #0f172a;
+  color: #fff;
+  padding: 20px 14px;
+  z-index: 30;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar.collapsed {
+  transform: translateX(-100%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 24px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.brand b {
+  font-size: 15px;
+  letter-spacing: 0.3px;
+}
+
+.brand small {
+  display: block;
+  color: #94a3b8;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.nav {
+  display: grid;
+  gap: 5px;
+}
+
+.nav button {
+  border: 0;
+  background: transparent;
+  color: #cbd5e1;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.nav button:hover, .nav button.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.nav button.active {
+  box-shadow: inset 3px 0 0 #818cf8;
+}
+
+.nav-icon {
+  width: 22px;
+  text-align: center;
+  font-size: 17px;
+}
+
+.user-box {
+  margin-top: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 14px;
+  border-radius: 15px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.user-box strong {
+  color: #fff;
+  display: block;
+  margin-bottom: 3px;
+  font-size: 13px;
+}
+
+.logout {
+  margin-top: 10px;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  border-radius: 11px;
+  padding: 10px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.logout:hover {
+  background: rgba(239, 68, 68, 0.22);
+}
+
+.main {
+  margin-left: 265px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.main.expanded {
+  margin-left: 0;
+}
+
+.topbar {
+  height: 72px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.menu-toggle {
+  border: 0;
+  background: #eef2ff;
+  color: var(--primary);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-weight: 800;
+  transition: background 0.2s;
+}
+
+.menu-toggle:hover {
+  background: #e0e7ff;
+}
+
+.top-title {
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.clock {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.content {
+  padding: 28px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  flex: 1;
+}
+
+.page {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+  background: linear-gradient(135deg, #312e81, #6d28d9 55%, #2563eb);
+  color: #fff;
+  border-radius: 25px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  right: -60px;
+  top: -80px;
+}
+
+.hero h1 {
+  font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 800;
+  max-width: 700px;
+  margin-top: 10px;
+}
+
+.hero p {
+  margin-top: 10px;
+  color: #e0e7ff;
+  max-width: 680px;
+  line-height: 1.6;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 22px 0;
+}
+
+.stat, .card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stat {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat .num {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.stat small {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #eef2ff;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  padding: 22px;
+}
+
+.card h3 {
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.hero .badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.teacher-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ddd6fe, #bfdbfe);
+  color: #1e1b4b;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.student {
+  padding: 15px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.student:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+.student .avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  font-size: 15px;
+}
+
+.student small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.subject {
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.subject .emoji {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.subject p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.subject button {
+  margin-top: 16px;
+  border: 0;
+  border-radius: 11px;
+  padding: 10px 14px;
+  background: #eef2ff;
+  color: #4338ca;
+  font-weight: 700;
+  font-size: 13px;
+  transition: background 0.2s, color 0.2s;
+  width: fit-content;
+}
+
+.subject button:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.form-card {
+  max-width: 820px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.upload {
+  border: 2px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  background: #f8fafc;
+  margin-bottom: 15px;
+  transition: border-color 0.2s;
+}
+
+.upload:hover {
+  border-color: var(--primary);
+}
+
+.upload input {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.notice {
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 13px;
+  margin-bottom: 18px;
+  border: 1px solid #bfdbfe;
+  line-height: 1.5;
+}
+
+.game-card {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.game-card button, .action-btn {
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--primary), var(--primary2));
+  color: #fff;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 12px;
+  transition: opacity 0.2s;
+}
+
+.game-card button:hover, .action-btn:hover {
+  opacity: 0.92;
+}
+
+.game-output {
+  margin-top: 14px;
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 24px;
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.footer {
+  margin-top: 32px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  padding-bottom: 10px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.simple-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.simple-table th, .simple-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 13px;
+}
+
+.simple-table th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #334155;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #111827;
+  color: #fff;
+  padding: 13px 18px;
+  border-radius: 13px;
+  z-index: 99;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Modal Styles */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-box {
+  background: #fff;
+  width: min(650px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 24px;
+  padding: 26px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .sidebar { width: 230px; }
+  .main { margin-left: 230px; }
+  .student-grid { grid-template-columns: repeat(3, 1fr); }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 270px;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .main { margin-left: 0; }
+  .topbar { padding: 0 16px; }
+  .content { padding: 18px; }
+  .grid { grid-template-columns: 1fr; }
+  .student-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding: 24px; }
+  .stats { gap: 12px; }
+  .stat { padding: 16px; }
+  .row { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .student-grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  .top-title { font-size: 15px; }
+  .clock { display: none; }
+}
+</style>
+</head>
+<body>
+
+<section id="loginPage" class="login-page">
+  <div class="login-card">
+    <div class="logo">🎓</div>
+    <h1>Kelas 5 Digital</h1>
+    <p>Ruang belajar digital interaktif untuk guru dan murid.</p>
+    <div class="role-tabs">
+      <button type="button" class="active" data-role="guru">👨‍🏫 Guru</button>
+      <button type="button" data-role="murid">👨‍🎓 Murid</button>
+    </div>
+    <form id="loginForm">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" required autocomplete="username" placeholder="Masukkan username (contoh: guru5)">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" required autocomplete="current-password" placeholder="Masukkan password">
+      </div>
+      <button class="primary-btn" type="submit">Masuk ke Kelas →</button>
+      <div id="loginMsg" class="login-msg"></div>
+    </form>
+    <div class="demo" id="demoInfo">
+      Demo Guru: <b>guru5</b> / <b>guru123</b>
+    </div>
+  </div>
+</section>
+
+<div id="app" class="app">
+  <aside class="sidebar" id="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-icon">🎓</div>
+        <div>
+          <b>KELAS 5 DIGITAL</b>
+          <small>Belajar • Berkarya • Berprestasi</small>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="active" data-page="home"><span class="nav-icon">🏠</span>Rumah</button>
+        <button data-page="teachers"><span class="nav-icon">👨‍🏫</span>Guru Pengajar</button>
+        <button data-page="students"><span class="nav-icon">👨‍🎓</span>Data Murid</button>
+        <button data-page="materials"><span class="nav-icon">📚</span>Materi Belajar</button>
+        <button data-page="evaluation"><span class="nav-icon">📝</span>Evaluasi Tugas</button>
+        <button data-page="reflection"><span class="nav-icon">💭</span>Refleksi Harian</button>
+        <button data-page="games"><span class="nav-icon">🎮</span>Game Edukasi</button>
+        <button data-page="developer"><span class="nav-icon">💻</span>Info Pengembang</button>
+      </nav>
+    </div>
+    <div>
+      <div class="user-box">
+        <strong id="loggedName">Pengguna</strong>
+        <span id="loggedRole">-</span>
+      </div>
+      <button class="logout" id="logoutBtn">↪ Keluar Sesi</button>
+    </div>
+  </aside>
+
+  <main class="main" id="mainContent">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="menu-toggle" id="menuBtn" aria-label="Buka Menu">☰</button>
+        <div class="top-title" id="topTitle">Rumah</div>
+      </div>
+      <div class="clock" id="clock"></div>
+    </header>
+
+    <div class="content">
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <span class="badge">PORTAL KELAS 5 SD</span>
+          <h1 id="welcomeBanner">Selamat datang di ruang belajar digital! 🚀</h1>
+          <p>Temukan materi interaktif, kumpulkan tugas evaluasi, tuliskan refleksi belajar harian, dan asah kemampuanmu melalui game literasi & numerasi.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div><div class="num">20</div><small>Jumlah Murid</small></div>
+            <div class="stat-icon">👨‍🎓</div>
+          </div>
+          <div class="stat">
+            <div><div class="num">9</div><small>Mata Pelajaran</small></div>
+            <div class="stat-icon">📚</div>
+          </div>
+          <div class="stat">
+            <div><div class="num">3</div><small>Guru Pengajar</small></div>
+            <div class="stat-icon">👨‍🏫</div>
+          </div>
+          <div class="stat">
+            <div><div class="num" id="gameScoreStat">0</div><small>Poin Game Kamu</small></div>
+            <div class="stat-icon">🏆</div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>📢 Pengumuman Kelas</h3>
+            <p class="muted">Gunakan menu <b>Materi Belajar</b> untuk membaca modul dan mencoba kuis singkat. Setelah selesai, unggah tugas di menu <b>Evaluasi</b> dan isi <b>Refleksi</b>.</p>
+          </div>
+          <div class="card">
+            <h3>🌱 7 Kebiasaan Anak Hebat</h3>
+            <p class="muted">Bangun pagi, beribadah tepat waktu, gemar berolahraga, makan sehat bergizi, gemar belajar, bermasyarakat, dan tidur tepat waktu.</p>
+          </div>
+          <div class="card">
+            <h3>💡 Tips Belajar Efektif</h3>
+            <p class="muted">Baca ringkasan materi dengan teliti, catat poin penting di buku tulis, kerjakan latihan soal dengan jujur, dan tanyakan hal sulit kepada guru.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-teachers">
+        <div class="section-head">
+          <h2>👨‍🏫 Guru Pengajar Kelas 5</h2>
+          <span class="badge">3 GURU AKTIF</span>
+        </div>
+        <div class="grid">
+          <div class="card teacher-card">
+            <div class="avatar">👨‍🏫</div>
+            <div>
+              <h3>Pak Ahmad Pratama, S.Pd.</h3>
+              <p class="muted">Wali Kelas 5 • Guru Tematik & Matematika</p>
+            </div>
+          </div>
+          <div class="card teacher-card">
+            <div class="avatar">👩‍🏫</div>
+            <div>
+              <h3>Ibu Siti Rahma, S.Pd.</h3>
+              <p class="muted">Guru Bahasa Inggris & Seni Budaya</p>
+            </div>
+          </div>
+          <div class="card teacher-card">
+            <div class="avatar">👨‍🏫</div>
+            <div>
+              <h3>Pak Budi Santoso, S.Pd.</h3>
+              <p class="muted">Guru Pendidikan Agama & Budi Pekerti</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-students">
+        <div class="section-head">
+          <h2>👨‍🎓 Data Murid Kelas 5</h2>
+          <div style="display:flex;gap:10px;align-items:center">
+            <input id="searchStudent" type="text" placeholder="🔍 Cari nama murid..." style="padding:8px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:13px;outline:none;background:#fff">
+            <span class="badge">20 ANAK</span>
+          </div>
+        </div>
+        <div class="student-grid" id="studentGrid"></div>
+      </section>
+
+      <section class="page" id="page-materials">
+        <div class="section-head">
+          <h2>📚 Materi Pembelajaran</h2>
+          <span class="badge">9 MATA PELAJARAN</span>
+        </div>
+        <div class="grid" id="subjectGrid"></div>
+      </section>
+
+      <section class="page" id="page-evaluation">
+        <div class="section-head">
+          <h2>📝 Pengumpulan Evaluasi & Tugas</h2>
+          <span class="badge">TERINTEGRASI SPREADSHEET</span>
+        </div>
+        <div class="card form-card">
+          <div class="notice">
+            Unggah hasil tugas atau lembar evaluasi kamu di sini. Data otomatis tercatat di riwayat kelas dan siap diteruskan ke Google Spreadsheet/Drive ketika URL Apps Script diaktifkan.
+          </div>
+          <form id="evaluationForm">
+            <div class="row">
+              <div class="field">
+                <label for="evalName">Nama Lengkap</label>
+                <input id="evalName" required>
+              </div>
+              <div class="field">
+                <label for="evalSubject">Mata Pelajaran</label>
+                <select id="evalSubject" required></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="evalNote">Catatan / Ringkasan Tugas</label>
+              <textarea id="evalNote" rows="3" placeholder="Tuliskan keterangan atau jawaban singkat tugasmu..."></textarea>
+            </div>
+            <div class="upload">
+              <b>📎 Pilih File Tugas / Foto Buku Tulis</b><br>
+              <small class="muted">Mendukung PDF, Word, Excel, PowerPoint, atau Gambar (JPG/PNG)</small><br>
+              <input id="evalFile" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.xlsx,.pptx">
+            </div>
+            <button class="action-btn" type="submit">📤 Kirim Evaluasi</button>
+          </form>
+        </div>
+
+        <div class="card form-card" style="margin-top:20px">
+          <h3>📋 Riwayat Pengiriman Evaluasi Terkini</h3>
+          <div class="table-wrap" style="margin-top:10px">
+            <table class="simple-table">
+              <thead>
+                <tr><th>Waktu</th><th>Nama</th><th>Mapel</th><th>File</th><th>Keterangan</th></tr>
+              </thead>
+              <tbody id="evalHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-reflection">
+        <div class="section-head">
+          <h2>💭 Refleksi Pembelajaran Harian</h2>
+          <span class="badge">JURNAL MURID</span>
+        </div>
+        <div class="card form-card">
+          <div class="notice">
+            Tuliskan pengalaman belajarmu hari ini dengan jujur. Refleksi membantu guru memahami bagian materi yang sudah dikuasai maupun yang perlu diulang.
+          </div>
+          <form id="reflectionForm">
+            <div class="row">
+              <div class="field">
+                <label for="refName">Nama Lengkap</label>
+                <input id="refName" required>
+              </div>
+              <div class="field">
+                <label for="refSubject">Mata Pelajaran</label>
+                <select id="refSubject" required></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="understood">1. Apa hal baru yang sudah saya pahami hari ini?</label>
+              <textarea id="understood" rows="2" required placeholder="Hari ini saya memahami tentang..."></textarea>
+            </div>
+            <div class="field">
+              <label for="difficult">2. Bagian mana yang menurut saya masih sulit?</label>
+              <textarea id="difficult" rows="2" placeholder="Saya masih perlu latihan pada bagian..."></textarea>
+            </div>
+            <div class="field">
+              <label for="nextStep">3. Apa rencana belajar saya selanjutnya?</label>
+              <textarea id="nextStep" rows="2" placeholder="Saya akan membaca kembali dan bertanya tentang..."></textarea>
+            </div>
+            <button class="action-btn" type="submit">💾 Simpan Jurnal Refleksi</button>
+          </form>
+        </div>
+
+        <div class="card form-card" style="margin-top:20px">
+          <h3>📖 Jurnal Refleksi Tersimpan</h3>
+          <div class="table-wrap" style="margin-top:10px">
+            <table class="simple-table">
+              <thead>
+                <tr><th>Waktu</th><th>Nama</th><th>Mapel</th><th>Pemahaman</th><th>Rencana Lanjut</th></tr>
+              </thead>
+              <tbody id="refHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-games">
+        <div class="section-head">
+          <h2>🎮 Game Literasi & Numerasi</h2>
+          <span class="badge" id="scoreBadge">SKOR TOTAL: 0 POIN</span>
+        </div>
+        <div class="grid">
+          <div class="card game-card">
+            <div>
+              <h3>🔢 Tebak Angka Rahasia</h3>
+              <p class="muted">Tebak angka rahasia antara 1 hingga 20. Setiap tebakan tepat bernilai +10 poin!</p>
+            </div>
+            <div>
+              <button onclick="startNumberGame()">Mulai / Acak Ulang</button>
+              <div id="numberGame" class="game-output">Klik tombol di atas untuk mulai bermain.</div>
+            </div>
+          </div>
+
+          <div class="card game-card">
+            <div>
+              <h3>📖 Susun Kata Acak</h3>
+              <p class="muted">Susun huruf-huruf acak berikut menjadi kosakata Bahasa Indonesia yang tepat (+15 poin).</p>
+            </div>
+            <div>
+              <button onclick="startWordGame()">Kata Baru</button>
+              <div id="wordGame" class="game-output">Klik tombol di atas untuk menampilkan kata.</div>
+            </div>
+          </div>
+
+          <div class="card game-card">
+            <div>
+              <h3>➕ Tantangan Hitung Cepat</h3>
+              <p class="muted">Jawab soal penjumlahan, pengurangan, dan perkalian Kelas 5 dengan tepat (+10 poin).</p>
+            </div>
+            <div>
+              <button onclick="startMathGame()">Soal Baru</button>
+              <div id="mathGame" class="game-output">Klik tombol di atas untuk memulai soal.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-developer">
+        <div class="section-head">
+          <h2>💻 Informasi Sistem & Pengembang</h2>
+        </div>
+        <div class="card">
+          <h3>Arsitektur Kelas 5 Digital</h3>
+          <p class="muted">Aplikasi web ini dirancang ringan, cepat, responsif di HP maupun laptop, serta mendukung integrasi Google Workspace sekolah.</p>
+          <br>
+          <div class="table-wrap">
+            <table class="simple-table">
+              <tr><th>Komponen</th><th>Teknologi & Keterangan</th></tr>
+              <tr><td>Antarmuka (Frontend)</td><td>HTML5, CSS3 Modern, JavaScript Vanilla (Tanpa Reload)</td></tr>
+              <tr><td>Penyimpanan Lokal</td><td>SessionStorage & LocalStorage untuk riwayat instan</td></tr>
+              <tr><td>Backend Cloud</td><td>Google Apps Script Web App (JSON POST Bridge)</td></tr>
+              <tr><td>Basis Data & Berkas</td><td>Google Spreadsheet & Google Drive</td></tr>
+            </table>
+          </div>
+          <p class="muted" style="margin-top:16px">
+            © 2026 Kelas 5 Digital • Untuk menghubungkan ke Google Spreadsheet sekolah, cukup masukkan URL Web App pada variabel <code>APPS_SCRIPT_URL</code> di dalam kode.
+          </p>
+        </div>
+      </section>
+
+      <div class="footer">
+        Kelas 5 Digital • Belajar dengan berkesadaran, bermakna, dan menggembirakan.
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="materialModal" class="modal-backdrop hidden">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <span class="badge" id="modalBadge">MATERI KELAS 5</span>
+      <button onclick="closeMaterialModal()" style="border:0;background:#f1f5f9;width:34px;height:34px;border-radius:10px;font-weight:800">✕</button>
+    </div>
+    <h2 id="modalTitle" style="font-size:22px;font-weight:800;margin-bottom:10px">Judul Materi</h2>
+    <p id="modalSummary" class="muted" style="margin-bottom:16px"></p>
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:18px">
+      <h4 style="font-size:14px;font-weight:800;margin-bottom:8px;color:#1e293b">📌 Poin Penting Pembelajaran:</h4>
+      <ul id="modalPoints" style="padding-left:18px;font-size:13.5px;color:#334155;line-height:1.7"></ul>
+    </div>
+    <div style="background:#eef2ff;border-radius:16px;padding:16px">
+      <h4 style="font-size:14px;font-weight:800;color:#3730a3;margin-bottom:6px">🧠 Kuis Pemahaman Cepat</h4>
+      <p id="modalQuizQ" style="font-size:13.5px;font-weight:600;margin-bottom:10px;color:#1e1b4b"></p>
+      <div id="modalQuizOpts" style="display:grid;gap:8px"></div>
+      <div id="modalQuizFeedback" style="margin-top:10px;font-size:13px;font-weight:700"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const APPS_SCRIPT_URL = ""; 
+
+const subjects = [
+  [
+    "PKn", "🇮🇩", "Pancasila, norma, hak dan kewajiban warga negara.",
+    "Memahami nilai-nilai luhur Pancasila dalam kehidupan sehari-hari serta pelaksanaan hak dan kewajiban secara seimbang di rumah, sekolah, dan masyarakat.",
+    [
+      "Gotong royong merupakan pengamalan nilai Pancasila terutama sila ke-3 dan ke-5.",
+      "Hak adalah sesuatu yang mutlak kita terima, sedangkan kewajiban harus kita laksanakan dengan penuh tanggung jawab.",
+      "Musyawarah untuk mufakat mengutamakan kepentingan bersama di atas kepentingan pribadi."
+    ],
+    { q: "Menjaga kebersihan lingkungan kelas secara bersama-sama disebut...", opts: ["Kewajiban bersama", "Hak pribadi", "Keinginan sendiri"], ans: 0 }
+  ],
+  [
+    "Bahasa Indonesia", "📖", "Membaca, memahami informasi, menulis, dan berbicara.",
+    "Menemukan ide pokok dalam paragraf, menyusun kalimat efektif, memahami teks eksplanasi, serta menulis surat undangan resmi dan tidak resmi.",
+    [
+      "Ide pokok adalah gagasan utama yang menjadi dasar pengembangan sebuah paragraf.",
+      "Kalimat efektif memiliki unsur minimal Subjek dan Predikat yang jelas serta tidak bertele-tele.",
+      "Kata tanya ADIKSIMBA (Apa, Di mana, Kapan, Siapa, Mengapa, Bagaimana) digunakan untuk menggali informasi teks."
+    ],
+    { q: "Kata tanya yang tepat untuk menanyakan alasan terjadinya suatu peristiwa adalah...", opts: ["Kapan", "Mengapa", "Di mana"], ans: 1 }
+  ],
+  [
+    "Matematika", "🔢", "Bilangan, operasi hitung, pecahan, geometri, dan pengukuran.",
+    "Menguasai operasi hitung pecahan berpenyebut berbeda, kecepatan dan debit, serta menghitung volume bangun ruang kubus dan balok.",
+    [
+      "Untuk menjumlahkan pecahan berbeda penyebut, samakan penyebutnya terlebih dahulu menggunakan KPK.",
+      "Rumus Volume Balok = Panjang × Lebar × Tinggi (V = p × l × t).",
+      "Rumus Volume Kubus = Rusuk × Rusuk × Rusuk (V = r³)."
+    ],
+    { q: "Sebuah kubus memiliki panjang rusuk 5 cm. Berapakah volumenya?", opts: ["25 cm³", "125 cm³", "75 cm³"], ans: 1 }
+  ],
+  [
+    "IPAS", "🌏", "Ilmu Pengetahuan Alam dan Sosial dalam kehidupan sehari-hari.",
+    "Mempelajari organ pernapasan dan pencernaan manusia, rantai makanan dalam ekosistem, siklus air, serta keragaman geografis dan budaya Indonesia.",
+    [
+      "Alveolus di dalam paru-paru berfungsi sebagai tempat pertukaran gas oksigen (O₂) dan karbon dioksida (CO₂).",
+      "Rantai makanan dimulai dari produsen (tumbuhan hijau), konsumen, hingga pengurai (dekomposer).",
+      "Indonesia disebut negara maritim dan agraris karena memiliki wilayah laut yang luas dan tanah pertanian yang subur."
+    ],
+    { q: "Tempat terjadinya pertukaran oksigen dan karbon dioksida pada paru-paru disebut...", opts: ["Bronkus", "Trakea", "Alveolus"], ans: 2 }
+  ],
+  [
+    "Seni Budaya", "🎨", "Seni rupa, musik, tari, dan karya kreatif.",
+    "Mengenal gambar cerita (ilustrasi), tangga nada diatonis mayor dan minor, serta pola lantai pada tarian daerah Nusantara.",
+    [
+      "Tangga nada diatonis mayor bersifat riang gembira dan bersemangat.",
+      "Pola lantai adalah garis yang dilalui penari saat melakukan gerak tari.",
+      "Gambar cerita bertujuan memperjelas dan memperindah isi sebuah buku atau karangan."
+    ],
+    { q: "Lagu nasional bertempo lambat dan bersifat sedih biasanya menggunakan tangga nada...", opts: ["Diatonis Mayor", "Diatonis Minor", "Pentatonis"], ans: 1 }
+  ],
+  [
+    "PJOK", "⚽", "Kebugaran jasmani, olahraga, dan hidup sehat.",
+    "Memahami permainan bola besar (sepak bola, bola voli), bola kecil (kasti), kebugaran jasmani, dan daya tahan tubuh.",
+    [
+      "Pemanasan sebelum berolahraga berfungsi mencegah cedera otot.",
+      "Latihan lari bolak-balik (shuttle run) bertujuan melatih kelincahan tubuh.",
+      "Menjaga kebersihan organ reproduksi dan konsumsi makanan bergizi adalah kunci kesehatan."
+    ],
+    { q: "Latihan lari bolak-balik bermanfaat untuk melatih...", opts: ["Kekuatan", "Kelincahan", "Kelenturan"], ans: 1 }
+  ],
+  [
+    "Pendidikan Agama", "🕌", "Akhlak mulia, pemahaman kitab suci, dan keteladanan.",
+    "Meneladani sifat-sifat mulia para rasul, membaca dan memahami makna kitab suci, serta membiasakan sikap toleransi antatumat beragama.",
+    [
+      "Sifat jujur dan amanah harus diterapkan dalam setiap kegiatan sekolah dan keluarga.",
+      "Saling menghormati perbedaan agama adalah wujud toleransi beragama.",
+      "Menjaga kebersihan diri dan lingkungan merupakan bagian dari keimanan."
+    ],
+    { q: "Sikap dapat dipercaya dalam menjalankan amanah disebut...", opts: ["Amanah", "Fatanah", "Sidiq"], ans: 0 }
+  ],
+  [
+    "Bahasa Inggris", "🇬🇧", "Basic vocabulary, daily expressions, and sentence structure.",
+    "Learning daily routines, telling time, describing objects, expressions of likes/dislikes, and simple future activities.",
+    [
+      "Use 'What time is it?' to ask for the current time.",
+      "Adjectives (e.g., big, smart, colorful) are used to describe nouns.",
+      "Express preferences using 'I like...' or 'I prefer...'"
+    ],
+    { q: "Choose the correct translated word for 'Perpustakaan':", opts: ["Laboratory", "Library", "Classroom"], ans: 1 }
+  ],
+  [
+    "Kewirausahaan / Muatan Lokal", "🌱", "Kreativitas, kerajinan tangan, dan potensi lokal.",
+    "Mengenal pemanfaatan bahan daur ulang menjadi kerajinan bernilai guna serta menumbuhkan jiwa wirausaha sejak dini.",
+    [
+      "Mendaur ulang botol plastik mengurangi sampah dan melatih kreativitas.",
+      "Menghitung harga jual sederhana: Modal + Keuntungan.",
+      "Kewirausahaan melatih sikap mandiri, jujur, dan pantang menyerah."
+    ],
+    { q: "Mengolah kembali barang bekas menjadi produk berguna disebut...", opts: ["Daur Ulang (Recycle)", "Reduksi", "Reboisasi"], ans: 0 }
+  ]
+];
+
+const studentsList = [
+  "Aditya Pratama", "Aisyah Putri", "Ananda Rizky", "Bagus Setiawan", "Citra Lestari",
+  "Dewa Agung", "Eka Rahmawati", "Fajar Hidayat", "Gilang Ramadhan", "Hana Pertiwi",
+  "Indra Wijaya", "Jihan Kirana", "Kania Dewi", "Luthfi Alamsyah", "M. Iqbal",
+  "Nabila Syifa", "Oki Saputra", "Putri Anggraini", "Rian Hidayat", "Siti Zahra"
+];
+
+let currentRole = 'guru';
+let currentUser = null;
+let totalGameScore = parseInt(localStorage.getItem('k5_game_score') || '0');
+let secretNum = 0;
+let currentWordIndex = 0;
+let currentMathAns = 0;
+
+const wordsPool = [
+  { scrambled: "A-N-P-A-C-I-L-S-A", ans: "PANCASILA" },
+  { scrambled: "M-E-T-A-K-A-I-T-A-M", ans: "MATEMATIKA" },
+  { scrambled: "E-K-O-S-I-S-T-E-M", ans: "EKOSISTEM" },
+  { scrambled: "I-N-D-O-N-E-S-I-A", ans: "INDONESIA" },
+  { scrambled: "L-I-T-E-R-A-S-I", ans: "LITERASI" }
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+  initLogin();
+  initNavigation();
+  initData();
+  updateClock();
+  setInterval(updateClock, 1000);
+  updateScoreUI();
+});
+
+function initLogin() {
+  const roleBtns = document.querySelectorAll('.role-tabs button');
+  const demoInfo = document.getElementById('demoInfo');
+
+  roleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      roleBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentRole = btn.dataset.role;
+      if (currentRole === 'guru') {
+        demoInfo.innerHTML = "Demo Guru: <b>guru5</b> / <b>guru123</b>";
+        document.getElementById('username').placeholder = "Masukkan username (guru5)";
+      } else {
+        demoInfo.innerHTML = "Demo Murid: <b>murid5</b> / <b>murid123</b>";
+        document.getElementById('username').placeholder = "Masukkan username (murid5)";
+      }
+    });
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const u = document.getElementById('username').value.trim();
+    const p = document.getElementById('password').value.trim();
+    const msg = document.getElementById('loginMsg');
+
+    if (currentRole === 'guru' && u === 'guru5' && p === 'guru123') {
+      loginSuccess('Pak Ahmad Pratama, S.Pd.', 'Guru / Wali Kelas 5');
+    } else if (currentRole === 'murid' && u === 'murid5' && p === 'murid123') {
+      loginSuccess('Aditya Pratama', 'Murid Kelas 5');
+    } else if (u && p) {
+      // Izinkan login fleksibel untuk pengujian
+      const roleName = currentRole === 'guru' ? 'Guru Kelas 5' : 'Murid Kelas 5';
+      loginSuccess(u, roleName);
+    } else {
+      msg.textContent = 'Username atau password salah!';
+    }
+  });
+
+  document.getElementById('logoutBtn').addEventListener('click', () => {
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'grid';
+    showToast('Berhasil keluar sesi.');
+  });
+}
+
+function loginSuccess(name, role) {
+  currentUser = { name, role };
+  document.getElementById('loggedName').textContent = name;
+  document.getElementById('loggedRole').textContent = role;
+  document.getElementById('welcomeBanner').textContent = `Selamat datang, ${name}! 🚀`;
+  document.getElementById('evalName').value = name;
+  document.getElementById('refName').value = name;
+  
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  document.getElementById('loginMsg').textContent = '';
+  showToast(`Selamat datang ${name}!`);
+}
+
+function initNavigation() {
+  const navBtns = document.querySelectorAll('.nav button');
+  const pages = document.querySelectorAll('.page');
+  const topTitle = document.getElementById('topTitle');
+  const sidebar = document.getElementById('sidebar');
+  const menuBtn = document.getElementById('menuBtn');
+
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetPage = btn.dataset.page;
+      navBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      pages.forEach(p => {
+        p.classList.remove('active');
+        if (p.id === `page-${targetPage}`) p.classList.add('active');
+      });
+
+      topTitle.textContent = btn.innerText.replace(/^[^\s]+\s*/, '');
+      if (window.innerWidth <= 768) {
+        sidebar.classList.remove('open');
+      }
+    });
+  });
+
+  menuBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('open');
+  });
+}
+
+function initData() {
+  // Populate Student Grid
+  const studentGrid = document.getElementById('studentGrid');
+  renderStudents(studentsList);
+
+  document.getElementById('searchStudent').addEventListener('input', (e) => {
+    const q = e.target.value.toLowerCase();
+    const filtered = studentsList.filter(s => s.toLowerCase().includes(q));
+    renderStudents(filtered);
+  });
+
+  // Populate Subjects Grid
+  const subjectGrid = document.getElementById('subjectGrid');
+  const evalSelect = document.getElementById('evalSubject');
+  const refSelect = document.getElementById('refSubject');
+
+  subjectGrid.innerHTML = '';
+  evalSelect.innerHTML = '';
+  refSelect.innerHTML = '';
+
+  subjects.forEach((sub, idx) => {
+    const [title, emoji, shortDesc] = sub;
+    
+    // Subject Card
+    const card = document.createElement('div');
+    card.className = 'card subject';
+    card.innerHTML = `
+      <div>
+        <div class="emoji">${emoji}</div>
+        <h3>${title}</h3>
+        <p>${shortDesc}</p>
+      </div>
+      <button onclick="openMaterialModal(${idx})">📖 Buka Materi</button>
+    `;
+    subjectGrid.appendChild(card);
+
+    // Options for forms
+    const opt1 = new Option(title, title);
+    const opt2 = new Option(title, title);
+    evalSelect.add(opt1);
+    refSelect.add(opt2);
+  });
+
+  // Load Histories
+  loadEvalHistory();
+  loadRefHistory();
+
+  // Attach Form Handlers
+  document.getElementById('evaluationForm').addEventListener('submit', handleEvalSubmit);
+  document.getElementById('reflectionForm').addEventListener('submit', handleRefSubmit);
+}
+
+function renderStudents(list) {
+  const studentGrid = document.getElementById('studentGrid');
+  studentGrid.innerHTML = '';
+  if (list.length === 0) {
+    studentGrid.innerHTML = '<p class="muted" style="grid-column:1/-1">Tidak ada murid ditemukan.</p>';
+    return;
+  }
+  list.forEach((st, idx) => {
+    const div = document.createElement('div');
+    div.className = 'student';
+    div.innerHTML = `
+      <div class="avatar">👦</div>
+      <div>
+        <strong>${st}</strong>
+        <small>NISN: 0092837${idx + 10}</small>
+      </div>
+    `;
+    studentGrid.appendChild(div);
+  });
+}
+
+function openMaterialModal(idx) {
+  const sub = subjects[idx];
+  document.getElementById('modalBadge').textContent = `MATERI ${sub[0].toUpperCase()}`;
+  document.getElementById('modalTitle').textContent = `${sub[1]} ${sub[0]}`;
+  document.getElementById('modalSummary').textContent = sub[3];
+
+  const pointsList = document.getElementById('modalPoints');
+  pointsList.innerHTML = sub[4].map(pt => `<li>${pt}</li>`).join('');
+
+  // Quiz Setup
+  const quiz = sub[5];
+  document.getElementById('modalQuizQ').textContent = quiz.q;
+  const optsContainer = document.getElementById('modalQuizOpts');
+  const feedback = document.getElementById('modalQuizFeedback');
+  feedback.textContent = '';
+  optsContainer.innerHTML = '';
+
+  quiz.opts.forEach((optText, oIdx) => {
+    const btn = document.createElement('button');
+    btn.style.cssText = "text-align:left;padding:10px 14px;border:1px solid #cbd5e1;background:#fff;border-radius:10px;font-size:13px;font-weight:600;transition:all 0.2s";
+    btn.textContent = `${String.fromCharCode(65 + oIdx)}. ${optText}`;
+    btn.onclick = () => {
+      if (oIdx === quiz.ans) {
+        feedback.style.color = "var(--success)";
+        feedback.textContent = "✅ Jawaban Kamu Benar! (+5 Poin)";
+        addScore(5);
+      } else {
+        feedback.style.color = "var(--danger)";
+        feedback.textContent = "❌ Masih Kurang Tepat. Coba Lagi!";
+      }
+    };
+    optsContainer.appendChild(btn);
+  });
+
+  document.getElementById('materialModal').classList.remove('hidden');
+}
+
+function closeMaterialModal() {
+  document.getElementById('materialModal').classList.add('hidden');
+}
+
+function handleEvalSubmit(e) {
+  e.preventDefault();
+  const name = document.getElementById('evalName').value;
+  const sub = document.getElementById('evalSubject').value;
+  const note = document.getElementById('evalNote').value || '-';
+  const fileInput = document.getElementById('evalFile');
+  const fileName = fileInput.files[0] ? fileInput.files[0].name : 'Catatan Teks';
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+  const record = { time, name, sub, fileName, note };
+
+  if (APPS_SCRIPT_URL) {
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'EVALUATION', ...record })
+    }).catch(err => console.log(err));
+  }
+
+  saveHistory('eval_history', record);
+  loadEvalHistory();
+  showToast('Tugas evaluasi berhasil dikirim!');
+  document.getElementById('evalNote').value = '';
+  fileInput.value = '';
+}
+
+function handleRefSubmit(e) {
+  e.preventDefault();
+  const name = document.getElementById('refName').value;
+  const sub = document.getElementById('refSubject').value;
+  const u = document.getElementById('understood').value;
+  const d = document.getElementById('difficult').value || '-';
+  const n = document.getElementById('nextStep').value || '-';
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+  const record = { time, name, sub, u, d, n };
+
+  if (APPS_SCRIPT_URL) {
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'REFLECTION', ...record })
+    }).catch(err => console.log(err));
+  }
+
+  saveHistory('ref_history', record);
+  loadRefHistory();
+  showToast('Jurnal refleksi harian tersimpan!');
+  document.getElementById('understood').value = '';
+  document.getElementById('difficult').value = '';
+  document.getElementById('nextStep').value = '';
+}
+
+function saveHistory(key, record) {
+  const list = JSON.parse(localStorage.getItem(key) || '[]');
+  list.unshift(record);
+  localStorage.setItem(key, JSON.stringify(list.slice(0, 10)));
+}
+
+function loadEvalHistory() {
+  const tbody = document.getElementById('evalHistoryBody');
+  const list = JSON.parse(localStorage.getItem('eval_history') || '[]');
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="muted">Belum ada pengiriman evaluasi.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(item => `
+    <tr>
+      <td><b>${item.time}</b></td>
+      <td>${item.name}</td>
+      <td><span class="badge">${item.sub}</span></td>
+      <td>📄 ${item.fileName}</td>
+      <td class="muted">${item.note}</td>
+    </tr>
+  `).join('');
+}
+
+function loadRefHistory() {
+  const tbody = document.getElementById('refHistoryBody');
+  const list = JSON.parse(localStorage.getItem('ref_history') || '[]');
+  if (list.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" class="muted">Belum ada jurnal refleksi tersimpan.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(item => `
+    <tr>
+      <td><b>${item.time}</b></td>
+      <td>${item.name}</td>
+      <td><span class="badge">${item.sub}</span></td>
+      <td>${item.u}</td>
+      <td class="muted">${item.n}</td>
+    </tr>
+  `).join('');
+}
+
+// Games Logic
+function startNumberGame() {
+  secretNum = Math.floor(Math.random() * 20) + 1;
+  const container = document.getElementById('numberGame');
+  container.innerHTML = `
+    <span>Tebak angka (1-20): </span>
+    <input type="number" id="numGuessInput" style="width:70px;padding:4px 8px;border:1px solid #cbd5e1;border-radius:8px" min="1" max="20">
+    <button onclick="checkNumberGuess()" style="padding:5px 12px;margin-left:6px;border-radius:8px;background:var(--primary);color:#fff;border:0;font-size:12px">Tebak</button>
+    <div id="numFeedback" style="margin-top:6px"></div>
+  `;
+}
+
+function checkNumberGuess() {
+  const val = parseInt(document.getElementById('numGuessInput').value);
+  const fb = document.getElementById('numFeedback');
+  if (val === secretNum) {
+    fb.innerHTML = '<span style="color:var(--success)">🎉 Hebat! Tebakanmu Tepat! (+10 Poin)</span>';
+    addScore(10);
+  } else if (val < secretNum) {
+    fb.innerHTML = '<span style="color:#d97706">💡 Terlalu kecil! Coba angka lebih besar.</span>';
+  } else {
+    fb.innerHTML = '<span style="color:#d97706">💡 Terlalu besar! Coba angka lebih kecil.</span>';
+  }
+}
+
+function startWordGame() {
+  const item = wordsPool[currentWordIndex];
+  currentWordIndex = (currentWordIndex + 1) % wordsPool.length;
+  const container = document.getElementById('wordGame');
+  container.innerHTML = `
+    <div>Huruf acak: <b>${item.scrambled}</b></div>
+    <div style="margin-top:8px">
+      <input type="text" id="wordInput" placeholder="Jawaban kata..." style="padding:4px 8px;border:1px solid #cbd5e1;border-radius:8px;text-transform:uppercase">
+      <button onclick="checkWordGuess('${item.ans}')" style="padding:5px 12px;margin-left:6px;border-radius:8px;background:var(--primary);color:#fff;border:0;font-size:12px">Cek</button>
+    </div>
+    <div id="wordFb" style="margin-top:6px"></div>
+  `;
+}
+
+function checkWordGuess(correctAns) {
+  const val = document.getElementById('wordInput').value.trim().toUpperCase();
+  const fb = document.getElementById('wordFb');
+  if (val === correctAns) {
+    fb.innerHTML = '<span style="color:var(--success)">🎉 Pintar! Susunan kata benar! (+15 Poin)</span>';
+    addScore(15);
+  } else {
+    fb.innerHTML = '<span style="color:var(--danger)">❌ Belum tepat, coba lagi ya!</span>';
+  }
+}
+
+function startMathGame() {
+  const n1 = Math.floor(Math.random() * 12) + 2;
+  const n2 = Math.floor(Math.random() * 10) + 1;
+  const ops = ['+', '-', '×'];
+  const op = ops[Math.floor(Math.random() * ops.length)];
+
+  if (op === '+') currentMathAns = n1 + n2;
+  else if (op === '-') currentMathAns = n1 - n2;
+  else currentMathAns = n1 * n2;
+
+  const container = document.getElementById('mathGame');
+  container.innerHTML = `
+    <div>Berapa hasil dari: <b>${n1} ${op} ${n2}</b>?</div>
+    <div style="margin-top:8px">
+      <input type="number" id="mathInput" style="width:80px;padding:4px 8px;border:1px solid #cbd5e1;border-radius:8px">
+      <button onclick="checkMathGuess()" style="padding:5px 12px;margin-left:6px;border-radius:8px;background:var(--primary);color:#fff;border:0;font-size:12px">Jawab</button>
+    </div>
+    <div id="mathFb" style="margin-top:6px"></div>
+  `;
+}
+
+function checkMathGuess() {
+  const val = parseInt(document.getElementById('mathInput').value);
+  const fb = document.getElementById('mathFb');
+  if (val === currentMathAns) {
+    fb.innerHTML = '<span style="color:var(--success)">🎉 Tepat sekali! Operasi hitung benar! (+10 Poin)</span>';
+    addScore(10);
+  } else {
+    fb.innerHTML = '<span style="color:var(--danger)">❌ Jawaban belum tepat. Hitung lagi ya!</span>';
+  }
+}
+
+function addScore(pts) {
+  totalGameScore += pts;
+  localStorage.setItem('k5_game_score', totalGameScore);
+  updateScoreUI();
+}
+
+function updateScoreUI() {
+  document.getElementById('gameScoreStat').textContent = totalGameScore;
+  document.getElementById('scoreBadge').textContent = `SKOR TOTAL: ${totalGameScore} POIN`;
+}
+
+function updateClock() {
+  const now = new Date();
+  const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+  document.getElementById('clock').textContent = now.toLocaleDateString('id-ID', options);
+}
+
+function showToast(text) {
+  const toast = document.getElementById('toast');
+  toast.textContent = text;
+  toast.classList.remove('hidden');
+  setTimeout(() => {
+    toast.classList.add('hidden');
+  }, 3000);
+}
+</script>
+</body>
+</html>
